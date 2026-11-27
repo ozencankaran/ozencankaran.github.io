@@ -254,9 +254,9 @@ a:hover {
 
 /* 1. Animated gradient background in Services */
 .services {
-  background: linear-gradient(45deg, #eef2ff, #e0f2fe, #f5f3ff);
+  background: linear-gradient(45deg, #c7d2fe, #a5f3fc, #fbcfe8);
   background-size: 400% 400%;
-  animation: gradientMove 10s infinite;
+  animation: gradientMove 6s infinite;
 }
 
 @keyframes gradientMove {
