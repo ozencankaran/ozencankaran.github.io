@@ -220,95 +220,59 @@
         <div class="xp-info">
           <div class="info-box">
             <span class="label">Total XP</span>
-            <span class="value">175 XP</span>
+            <span class="value" id="totalXp">0 XP</span>
           </div>
           <div class="info-box">
             <span class="label">Level</span>
-            <span class="value">3</span>
+            <span class="value" id="level">1</span>
           </div>
           <div class="info-box">
             <span class="label">Rank</span>
-            <span class="value">Specialist</span>
+            <span class="value" id="rank">Beginner</span>
           </div>
         </div>
 
         <!-- XP progress bar -->
         <div class="xp-progress">
           <div class="xp-progress-text">
-            <span>Progress to Level 4 (Professional)</span>
-            <span>175 / 300 XP</span>
+            <span id="progressText">Progress to Level 2</span>
+            <span id="progressXp">0 / 50 XP</span>
           </div>
           <div class="xp-bar">
-            <div class="xp-bar-fill" style="width: 17%;"></div>
+            <div class="xp-bar-fill" id="progressBar"></div>
           </div>
         </div>
 
         <!-- Statistics -->
         <div class="skill-stats">
           <div class="stat-box">
-            <span class="value">7</span>
+            <span class="value" id="totalSkills">0</span>
             <span class="label">Total skills</span>
           </div>
           <div class="stat-box">
-            <span class="value">3</span>
+            <span class="value" id="completedSkills">0</span>
             <span class="label">Completed skills</span>
           </div>
           <div class="stat-box">
-            <span class="value">43%</span>
+            <span class="value" id="completedPercent">0%</span>
             <span class="label">Completed</span>
           </div>
         </div>
 
         <!-- Skill Kanban board -->
         <div class="kanban-board">
-
-            <div class="board-column">
-              <h3>Planned</h3>
-                <div class="skill-card">
-                  <h4>Machine Learning</h4>
-                  <span class="status planned">Planned</span>
-                  <span class="xp">80 XP</span>
-                </div>
-                <div class="skill-card">
-                  <h4>Deep Learning</h4>
-                  <span class="status planned">Planned</span>
-                  <span class="xp">75 XP</span>
-                </div>
-            </div>
-
-            <div class="board-column">
-              <h3>In Progress</h3>
-                <div class="skill-card">
-                  <h4>C++ Programming</h4>
-                  <span class="status in-progress">In Progress</span>
-                  <span class="xp">55 XP</span>
-                </div>
-                <div class="skill-card">
-                  <h4>HTML &amp; CSS</h4>
-                  <span class="status in-progress">In Progress</span>
-                  <span class="xp">40 XP</span>
-                </div>
-            </div>
-
-            <div class="board-column">
-              <h3>Completed</h3>
-                <div class="skill-card">
-                  <h4>Python Basics</h4>
-                  <span class="status completed">Completed</span>
-                  <span class="xp">70 XP</span>
-                </div>
-                <div class="skill-card">
-                  <h4>MATLAB</h4>
-                  <span class="status completed">Completed</span>
-                  <span class="xp">60 XP</span>
-                </div>
-                <div class="skill-card">
-                  <h4>Git &amp; GitHub</h4>
-                  <span class="status completed">Completed</span>
-                  <span class="xp">45 XP</span>
-                </div>
-            </div>
-
+          <div class="board-column">
+            <h3>Planned</h3>
+            <div id="planned"></div>
+          </div>
+          <div class="board-column">
+            <h3>In Progress</h3>
+            <div id="in-progress"></div>
+          </div>
+          <div class="board-column">
+            <h3>Completed</h3>
+            <div id="completed"></div>
+          </div>
         </div>
 
       </div>
@@ -634,35 +598,61 @@
           </div>
 
           <div class="col-lg-8">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
+            <form id="contactForm" data-aos="fade-up" data-aos-delay="200">
+              <div class="row gy-3">
 
                 <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                  <input type="text" id="firstName" class="form-control" placeholder="First name">
+                  <div id="firstNameError" class="error"></div>
                 </div>
 
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                <div class="col-md-6">
+                  <input type="text" id="lastName" class="form-control" placeholder="Last name">
+                  <div id="lastNameError" class="error"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <input type="text" id="email" class="form-control" placeholder="Email address">
+                  <div id="emailError" class="error"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <input type="text" id="phone" class="form-control" placeholder="Phone number (+370 6xx xxxxx)" maxlength="14">
+                  <div id="phoneError" class="error"></div>
                 </div>
 
                 <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                  <input type="text" id="address" class="form-control" placeholder="Address">
+                  <div id="addressError" class="error"></div>
                 </div>
 
-                <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                <div class="col-md-4">
+                  <label for="q1">How do you rate my portfolio? (1-10)</label>
+                  <input type="number" id="q1" class="form-control" min="1" max="10">
+                  <div id="q1Error" class="error"></div>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="q2">How do you rate my skills? (1-10)</label>
+                  <input type="number" id="q2" class="form-control" min="1" max="10">
+                  <div id="q2Error" class="error"></div>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="q3">How do you rate this website? (1-10)</label>
+                  <input type="number" id="q3" class="form-control" min="1" max="10">
+                  <div id="q3Error" class="error"></div>
                 </div>
 
                 <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                  <button type="submit">Send Message</button>
+                  <button type="submit" id="submitBtn" class="btn-cv" disabled>Submit</button>
+                  <button type="button" id="clearBtn" class="btn-cv">Clear</button>
                 </div>
 
               </div>
             </form>
+
+            <div id="formResult"></div>
           </div><!-- End Contact Form -->
 
         </div>
@@ -716,6 +706,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 

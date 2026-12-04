@@ -297,3 +297,29 @@ a:hover {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+
+/* ========== LW11 ========== */
+
+/* Error message below a form field */
+.error {
+  color: red;
+  font-size: 14px;
+}
+
+/* Disabled submit button */
+.btn-cv:disabled {
+  background: gray;
+}
+
+/* Form data shown below the form */
+#formResult {
+  margin-top: 20px;
+}
+
+/* ========== LW12 ========== */
+
+/* Status selector on each skill card */
+.skill-card select {
+  width: 100%;
+  margin-top: 8px;
+}
